@@ -33,6 +33,9 @@ while true; do
     echo "CPU: $cpu_usage%"
     echo "Memory: $memory_usage%"
     echo "Disk: $disk_usage%"
+
+    echo "$(date '+%Y-%m-%d %H:%M:%S') CPU: $cpu_usage% Memory: $memory_usage% Disk: $disk_usage%" >> resource_usage.log
+
     sleep 2
 
 done
