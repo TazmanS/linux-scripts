@@ -2,7 +2,7 @@
 
 list_tasks() {
     echo "Scheduled tasks:"
-    crontab -l
+    crontab -l 2> /dev/null || echo "No scheduled tasks found."
     echo
 }
 
@@ -39,8 +39,15 @@ add_task() {
 remove_task() {
     read -p "Enter the command or script to be removed: " command
 
+    current_cron=$(crontab -l 2> /dev/null)
+    if [ -z "$current_cron" ]; then
+        echo "No scheduled tasks found."
+        echo
+        return
+    fi
 
-    crontab -l | grep -v "$command" | crontab -
+    updated_cron=$(printf '%s\n' "$current_cron" | grep -F -v -- "$command")
+    printf '%s\n' "$updated_cron" | crontab -
 
     echo "Task removed successully."
     echo
